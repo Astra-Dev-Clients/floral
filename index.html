@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASTRA | Bespoke Floral Artistry</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --brand-dark: #0f0f0f;
+            --brand-gold: #b38e5d;
+            --bg-cream: #faf9f6;
+            --text-muted: #666666;
+            --transition: 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: #fff; 
+            color: var(--brand-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .playfair { font-family: 'Playfair Display', serif; }
+
+        /* --- 1. BRANDED LOGO STYLE --- */
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 28px;
+            letter-spacing: 0.3em; /* Luxury spacing */
+            text-transform: uppercase;
+            color: var(--brand-dark);
+            text-decoration: none;
+            transition: var(--transition);
+            display: inline-block;
+        }
+        .logo:hover { color: var(--brand-gold); }
+
+        /* --- 2. SEARCH BAR OVERLAY --- */
+        #searchOverlay {
+            position: fixed;
+            top: -120px;
+            left: 0;
+            width: 100%;
+            background: #fff;
+            padding: 30px 0;
+            z-index: 2000;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+            transition: top 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        #searchOverlay.active { top: 0; }
+        
+        .search-container {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+        .search-input {
+            border: none;
+            border-bottom: 1px solid #ddd;
+            width: 100%;
+            padding: 10px 40px 10px 0;
+            font-size: 1.2rem;
+            font-family: 'Playfair Display', serif;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        .search-input:focus { border-color: var(--brand-gold); }
+        .close-search {
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+
+        /* 3. ANNOUNCEMENT BAR */
+        .top-bar {
+            background: var(--brand-dark);
+            color: #fff;
+            font-size: 11px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            padding: 14px 0;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        /* 4. NAVBAR & MEGA MENU */
+        .navbar-custom {
+            padding: 0;
+            background: #fff;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .nav-item { position: static; }
+
+        .nav-link {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--brand-dark) !important;
+            padding: 2.5rem 1.2rem !important; /* Taller navbar */
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .bi-chevron-down {
+            font-size: 9px;
+            transition: transform 0.3s ease;
+        }
+
+        .nav-item:hover .bi-chevron-down {
+            transform: rotate(180deg);
+            color: var(--brand-gold);
+        }
+
+        .mega-menu {
+            position: absolute;
+            width: 100%;
+            left: 0;
+            top: 100%;
+            background: #fff;
+            visibility: hidden;
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            border-bottom: 1px solid #f0f0f0;
+            padding: 3.5rem 0;
+            z-index: 1000;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.05);
+        }
+
+        .nav-item:hover .mega-menu {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .mega-menu-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--brand-dark);
+            border-bottom: 1px solid #eee;
+            padding-bottom: 0.5rem;
+            display: block;
+        }
+
+        .mega-menu-list { list-style: none; padding: 0; }
+        .mega-menu-list li { margin-bottom: 0.7rem; }
+        .mega-menu-list a {
+            font-size: 12px;
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: 0.2s;
+        }
+        .mega-menu-list a:hover { color: var(--brand-gold); padding-left: 4px; }
+
+        /* 5. HERO SECTION */
+        .hero-split { min-height: 80vh; display: flex; align-items: center; background-color: var(--bg-cream); }
+        .hero-image-container { height: 80vh; clip-path: polygon(15% 0, 100% 0, 100% 100%, 0% 100%); }
+        .hero-image-container img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* 6. CATALOG SECTION */
+        .catalog-container { padding: 80px 0; }
+        .horizontal-catalog {
+            display: flex;
+            overflow-x: auto;
+            gap: 2rem;
+            padding: 20px 10px 40px;
+            scroll-snap-type: x mandatory;
+            scrollbar-width: thin;
+        }
+
+        .product-card {
+            min-width: 300px;
+            width: 300px;
+            flex: 0 0 300px;
+            position: relative;
+            padding: 15px;
+            transition: var(--transition);
+            scroll-snap-align: start;
+        }
+
+        .img-box {
+            width: 100%;
+            aspect-ratio: 4 / 5;
+            overflow: hidden;
+            border-radius: 15px;
+            position: relative;
+        }
+
+        .img-box img { width: 100%; height: 100%; object-fit: cover; transition: var(--transition); }
+        .product-card:hover { transform: translateY(-10px); }
+        .product-card:hover img { transform: scale(1.08); }
+
+        .ribbon {
+            position: absolute;
+            top: 20px; left: -5px;
+            background: var(--brand-gold);
+            color: white;
+            padding: 5px 12px;
+            font-size: 9px;
+            font-weight: 800;
+            text-transform: uppercase;
+            z-index: 10;
+        }
+
+        .btn-luxury {
+            background: var(--brand-dark);
+            color: #fff;
+            border: none;
+            padding: 12px;
+            font-size: 10px;
+            font-weight: 700;
+            width: 100%;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-top: 15px;
+        }
+
+        .filter-btn {
+            background: transparent;
+            border: 1px solid #e0e0e0;
+            padding: 8px 20px;
+            border-radius: 100px;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .filter-btn.active { background: var(--brand-dark); color: #fff; }
+
+        .wa-concierge {
+            position: fixed; bottom: 30px; right: 30px;
+            background: #25D366; color: #fff;
+            padding: 12px 24px; border-radius: 100px;
+            text-decoration: none; font-weight: 600; z-index: 1000;
+        }
+
+
+        .accordion-button:not(.collapsed) {
+    background-color: transparent !important;
+    color: var(--brand-gold) !important;
+    box-shadow: none !important;
+}
+
+.accordion-button:focus {
+    box-shadow: none !important;
+    border-color: rgba(0,0,0,.125);
+}
+
+.tracking-widest {
+    letter-spacing: 0.3em;
+}
+    </style>
+</head>
+<body>
+
+    <div id="searchOverlay">
+        <div class="container">
+            <div class="search-container">
+                <input type="text" class="search-input" placeholder="Search our artisan collections...">
+                <div class="close-search" onclick="toggleSearch()"><i class="bi bi-x"></i></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="top-bar">Global Valentine's Delivery: Guaranteed fresh to your door</div>
+
+
+        <div class="contact-bar py-2 border-bottom">
+    <div class="container d-flex justify-content-between align-items-center">
+        <div class="d-flex gap-4">
+            <a href="tel:+254700000000" class="contact-link"><i class="bi bi-telephone me-2"></i> +254 700 000 000</a>
+            <a href="mailto:concierge@astrafloral.com" class="contact-link"><i class="bi bi-envelope me-2"></i> concierge@astrafloral.com</a>
+        </div>
+        <div class="d-none d-md-block">
+            <span class="contact-link text-uppercase tracking-widest" style="font-size: 9px;">Nairobi • Karen • Naivasha</span>
+        </div>
+    </div>
+</div>
+
+<style>
+    .contact-bar {
+    background-color: #fff;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.contact-link {
+    color: var(--brand-dark);
+    text-decoration: none;
+    letter-spacing: 0.1em;
+    transition: color 0.3s ease;
+}
+
+.contact-link:hover {
+    color: var(--brand-gold);
+}
+
+.contact-bar .bi {
+    font-size: 12px;
+    color: var(--brand-gold);
+}
+</style>
+
+
+
+    <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+        <div class="container">
+            <a href="#" class="logo">ASTRA</a>
+
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#astraNav">
+                <i class="bi bi-list fs-2"></i>
+            </button>
+
+            <div class="collapse navbar-collapse" id="astraNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Collections <i class="bi bi-chevron-down"></i></a>
+                        <div class="mega-menu">
+                            <div class="container">
+                                <div class="row">
+                                    <div class="col-lg-3">
+                                        <span class="mega-menu-title">By Occasion</span>
+                                        <ul class="mega-menu-list">
+                                            <li><a href="#">Anniversary</a></li>
+                                            <li><a href="#">Birthday Gala</a></li>
+                                            <li><a href="#">Wedding Artistry</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-lg-3">
+                                        <span class="mega-menu-title">By Variety</span>
+                                        <ul class="mega-menu-list">
+                                            <li><a href="#">Signature Roses</a></li>
+                                            <li><a href="#">Highland Orchids</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <div class="bg-light p-4 text-center">
+                                            <p class="small text-uppercase fw-bold mb-2">Valentine's 2026</p>
+                                            <button class="btn btn-dark btn-sm rounded-0">Shop Now</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+
+                   <li class="nav-item"><a class="nav-link" href="#">Shop</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Services</a></li>
+                    <li class="nav-item"><a class="nav-link text-danger" href="#">Valentine's</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Wholesale</a></li>
+                </ul>
+
+                <div class="d-flex align-items-center gap-4">
+                    <a href="javascript:void(0)" onclick="toggleSearch()" class="text-dark"><i class="bi bi-search fs-5"></i></a>
+                    <a href="#" class="text-dark position-relative">
+                        <i class="bi bi-bag fs-5"></i>
+                        <span class="badge rounded-pill bg-dark position-absolute top-0 start-100 translate-middle" style="font-size: 7px;">0</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero-split">
+        <div class="container-fluid p-0">
+            <div class="row g-0 align-items-center">
+                <div class="col-lg-5 p-5 offset-lg-1">
+                    <p class="text-uppercase small tracking-widest mb-2" style="color: var(--brand-gold); font-weight: 700; font-size: 10px;">Artisan Floral Design</p>
+                    <h1 class="playfair display-2 mb-4">Floral <br><span class="fst-italic text-muted">Excellence.</span></h1>
+                    <p class="text-muted mb-5 pe-lg-5">Sustainably sourced from the Kenyan highlands, hand-picked for the world's most discerning moments.</p>
+                    <button class="btn btn-dark btn-lg rounded-0 px-5 py-3 fs-6 tracking-widest text-uppercase" style="font-size: 12px; font-weight: 700;">Explore Shop</button>
+                </div>
+                <div class="col-lg-6">
+                    <div class="hero-image-container">
+                        <img src="https://images.unsplash.com/photo-1526047932273-341f2a7631f9?q=80&w=1600&auto=format&fit=crop" alt="Bespoke Floristry">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+ <style>
+    /* Favorite Heart Icon */
+    .fav-btn {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        z-index: 15;
+        background: rgba(255, 255, 255, 0.8);
+        width: 35px;
+        height: 35px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--brand-dark);
+        transition: var(--transition);
+        cursor: pointer;
+        border: none;
+    }
+    .fav-btn:hover {
+        background: #fff;
+        color: #e63946; /* Soft red for hover */
+        transform: scale(1.1);
+    }
+    .fav-btn.active {
+        color: #e63946;
+        background: #fff;
+    }
+
+    /* View More Overlay */
+    .img-box {
+        position: relative;
+    }
+    .view-more-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(15, 15, 15, 0.2); /* Subtle dark wash */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        transition: var(--transition);
+        z-index: 12;
+    }
+    .product-card:hover .view-more-overlay {
+        opacity: 1;
+    }
+    .btn-view-more {
+        background: #fff;
+        color: var(--brand-dark);
+        border: none;
+        padding: 10px 20px;
+        font-size: 10px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        transform: translateY(20px);
+        transition: var(--transition);
+    }
+    .product-card:hover .btn-view-more {
+        transform: translateY(0);
+    }
+</style>
+
+<section class="catalog-container">
+    <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="playfair display-5 mb-1">The Signature Edit</h2>
+                <div class="d-flex justify-content-center align-items-center gap-2 mt-4">
+                    <button class="filter-btn active">All</button>
+                    <button class="filter-btn">Roses</button>
+                    <button class="filter-btn">Orchids</button>
+                    <button class="filter-btn">Wholesale</button>
+
+                    <div class="dropdown">
+                        <button class="filter-btn dropdown-toggle" type="button" id="moreCategories" data-bs-toggle="dropdown" aria-expanded="false">
+                            More <i class="bi bi-plus-lg ms-1" style="font-size: 8px;"></i>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end border-0 shadow-sm p-2" aria-labelledby="moreCategories" style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; border-radius: 12px;">
+                            <li><a class="dropdown-item rounded-2 py-2" href="#">Lilies</a></li>
+                            <li><a class="dropdown-item rounded-2 py-2" href="#">Sunflowers</a></li>
+                            <li><a class="dropdown-item rounded-2 py-2" href="#">Dried Florals</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item rounded-2 py-2" href="#">Accessories</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        
+        <div class="horizontal-catalog">
+            <div class="product-card">
+                <div class="img-box">
+                    <div class="ribbon">Limited</div>
+                    <button class="fav-btn" onclick="this.classList.toggle('active')">
+                        <i class="bi bi-heart"></i>
+                    </button>
+                    <div class="view-more-overlay">
+                        <button class="btn-view-more">Quick View</button>
+                    </div>
+                    <img src="https://images.pexels.com/photos/34086592/pexels-photo-34086592.jpeg" alt="Golden Solstice">
+                </div>
+                <div class="product-details text-center mt-3">
+                    <h6 class="text-uppercase fw-bold mb-2" style="font-size: 11px;">Golden Solstice</h6>
+                    <span class="price-tag text-muted">KSh 4,200.00</span>
+                    <button class="btn-luxury">+ Add to cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="img-box">
+                    <button class="fav-btn" onclick="this.classList.toggle('active')">
+                        <i class="bi bi-heart"></i>
+                    </button>
+                    <div class="view-more-overlay">
+                        <button class="btn-view-more">Quick View</button>
+                    </div>
+                    <img src="https://images.pexels.com/photos/18155957/pexels-photo-18155957.jpeg" alt="Pure Alabaster">
+                </div>
+                <div class="product-details text-center mt-3">
+                    <h6 class="text-uppercase fw-bold mb-2">Pure Alabaster</h6>
+                    <span class="price-tag text-muted">KSh 3,800.00</span>
+                    <button class="btn-luxury">+ Add to cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="img-box">
+                    <button class="fav-btn" onclick="this.classList.toggle('active')">
+                        <i class="bi bi-heart"></i>
+                    </button>
+                    <div class="view-more-overlay">
+                        <button class="btn-view-more">Quick View</button>
+                    </div>
+                    <img src="https://images.pexels.com/photos/29449975/pexels-photo-29449975.jpeg" alt="Safari Bloom">
+                </div>
+                <div class="product-details text-center mt-3">
+                    <h6 class="text-uppercase fw-bold mb-2">Safari Bloom</h6>
+                    <span class="price-tag text-muted">KSh 5,900.00</span>
+                    <button class="btn-luxury">+ Add to cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="img-box">
+                    <button class="fav-btn" onclick="this.classList.toggle('active')">
+                        <i class="bi bi-heart"></i>
+                    </button>
+                    <div class="view-more-overlay">
+                        <button class="btn-view-more">Quick View</button>
+                    </div>
+                    <img src="https://images.pexels.com/photos/5584189/pexels-photo-5584189.jpeg" alt="Midnight Rose">
+                </div>
+                <div class="product-details text-center mt-3">
+                    <h6 class="text-uppercase fw-bold mb-2">Midnight Rose</h6>
+                    <span class="price-tag text-muted">KSh 6,500.00</span>
+                    <button class="btn-luxury">+ Add to cart</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+
+<section class="catalog-container bg-light">
+    <div class="container">
+        <div class="text-center mb-5">
+            <p class="text-uppercase small tracking-widest mb-2" style="color: var(--brand-gold); font-size: 10px;">Highly Coveted</p>
+            <h2 class="playfair display-5">Best Sellers</h2>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-3">
+                <div class="product-card w-100" style="min-width: unset;">
+                    <div class="img-box">
+                        <button class="fav-btn"><i class="bi bi-heart"></i></button>
+                        <div class="view-more-overlay"><button class="btn-view-more">Quick View</button></div>
+                        <img src="https://images.pexels.com/photos/1036622/pexels-photo-1036622.jpeg" alt="Best Seller">
+                    </div>
+                    <div class="product-details text-center mt-3">
+                        <h6 class="text-uppercase fw-bold mb-1">Highland Majesty</h6>
+                        <span class="price-tag text-muted">KSh 7,500.00</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="product-card w-100" style="min-width: unset;">
+                    <div class="img-box">
+                        <button class="fav-btn"><i class="bi bi-heart"></i></button>
+                        <div class="view-more-overlay"><button class="btn-view-more">Quick View</button></div>
+                        <img src="https://images.pexels.com/photos/1408221/pexels-photo-1408221.jpeg" alt="Best Seller">
+                    </div>
+                    <div class="product-details text-center mt-3">
+                        <h6 class="text-uppercase fw-bold mb-1">Velvet Noir</h6>
+                        <span class="price-tag text-muted">KSh 4,800.00</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="product-card w-100" style="min-width: unset;">
+                    <div class="img-box">
+                        <button class="fav-btn"><i class="bi bi-heart"></i></button>
+                        <div class="view-more-overlay"><button class="btn-view-more">Quick View</button></div>
+                        <img src="https://images.pexels.com/photos/2058498/pexels-photo-2058498.jpeg" alt="Best Seller">
+                    </div>
+                    <div class="product-details text-center mt-3">
+                        <h6 class="text-uppercase fw-bold mb-1">Morning Mist</h6>
+                        <span class="price-tag text-muted">KSh 3,200.00</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="product-card w-100" style="min-width: unset;">
+                    <div class="img-box">
+                        <button class="fav-btn"><i class="bi bi-heart"></i></button>
+                        <div class="view-more-overlay"><button class="btn-view-more">Quick View</button></div>
+                        <img src="https://images.pexels.com/photos/931162/pexels-photo-931162.jpeg" alt="Best Seller">
+                    </div>
+                    <div class="product-details text-center mt-3">
+                        <h6 class="text-uppercase fw-bold mb-1">Sultry Orchid</h6>
+                        <span class="price-tag text-muted">KSh 8,900.00</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="catalog-container">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-end mb-4">
+            <div>
+                <h2 class="playfair h1 mb-0">The Orchid House</h2>
+                <p class="text-muted small">Exotic varieties for refined spaces.</p>
+            </div>
+            <a href="#" class="text-dark small fw-bold text-uppercase tracking-widest text-decoration-none">View All Orchids →</a>
+        </div>
+        <div class="horizontal-catalog">
+            <div class="product-card">
+                <div class="img-box">
+                    <button class="fav-btn"><i class="bi bi-heart"></i></button>
+                    <img src="https://images.pexels.com/photos/1021386/pexels-photo-1021386.jpeg" alt="Orchid">
+                </div>
+                <div class="product-details text-center mt-3">
+                    <h6 class="text-uppercase fw-bold mb-1">Phalaenopsis Pure</h6>
+                    <span class="price-tag">KSh 12,000.00</span>
+                    <button class="btn-luxury">+ Add to cart</button>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="img-box">
+                    <button class="fav-btn"><i class="bi bi-heart"></i></button>
+                    <img src="https://images.pexels.com/photos/2034435/pexels-photo-2034435.jpeg" alt="Orchid">
+                </div>
+                <div class="product-details text-center mt-3">
+                    <h6 class="text-uppercase fw-bold mb-1">Cymbidium Gold</h6>
+                    <span class="price-tag">KSh 15,500.00</span>
+                    <button class="btn-luxury">+ Add to cart</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+<section class="py-5 border-top border-bottom" style="background-color: var(--bg-cream); min-height: 400px; display: flex; align-items: center;">
+    <div class="container">
+        <div id="testimonialCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel">
+            <div class="carousel-inner">
+                
+                <div class="carousel-item active" data-bs-interval="5000">
+                    <div class="row justify-content-center text-center">
+                        <div class="col-lg-8">
+                            <i class="bi bi-quote fs-1 mb-3 d-block" style="color: var(--brand-gold);"></i>
+                            <h3 class="playfair display-6 fst-italic mb-4">"The arrangements from ASTRA aren't just flowers; they are sculptures. Every stem felt intentional and stayed fresh for nearly two weeks."</h3>
+                            <p class="text-uppercase fw-bold tracking-widest mb-0" style="font-size: 11px;">— Isabella Thorne, Art Director</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="carousel-item" data-bs-interval="5000">
+                    <div class="row justify-content-center text-center">
+                        <div class="col-lg-8">
+                            <i class="bi bi-quote fs-1 mb-3 d-block" style="color: var(--brand-gold);"></i>
+                            <h3 class="playfair display-6 fst-italic mb-4">"Finding a florist that understands minimalist luxury in Nairobi was impossible until ASTRA. Their Midnight Velvet edit is simply unmatched."</h3>
+                            <p class="text-uppercase fw-bold tracking-widest mb-0" style="font-size: 11px;">— Julian Vane, Interior Designer</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="carousel-item" data-bs-interval="5000">
+                    <div class="row justify-content-center text-center">
+                        <div class="col-lg-8">
+                            <i class="bi bi-quote fs-1 mb-3 d-block" style="color: var(--brand-gold);"></i>
+                            <h3 class="playfair display-6 fst-italic mb-4">"The delivery was seamless. To have Kenyan highland roses arrive in such pristine condition is a testament to their artisanal process."</h3>
+                            <p class="text-uppercase fw-bold tracking-widest mb-0" style="font-size: 11px;">— Elena Rodriguez, Global Events Lead</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            
+            <div class="carousel-indicators position-relative mt-5">
+                <button type="button" data-bs-target="#testimonialCarousel" data-bs-slide-to="0" class="active bg-dark" aria-current="true" style="width: 30px; height: 2px;"></button>
+                <button type="button" data-bs-target="#testimonialCarousel" data-bs-slide-to="1" class="bg-dark" style="width: 30px; height: 2px;"></button>
+                <button type="button" data-bs-target="#testimonialCarousel" data-bs-slide-to="2" class="bg-dark" style="width: 30px; height: 2px;"></button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    /* Smooth Testimonial Transitions */
+#testimonialCarousel .carousel-item {
+    transition: opacity 1.2s ease-in-out;
+}
+
+#testimonialCarousel .playfair {
+    line-height: 1.4;
+    color: var(--brand-dark);
+}
+
+.carousel-indicators [data-bs-target] {
+    opacity: 0.2;
+    transition: opacity 0.3s ease;
+}
+
+.carousel-indicators .active {
+    opacity: 1;
+    background-color: var(--brand-gold) !important;
+}
+</style>
+
+<script>
+    var myCarousel = document.querySelector('#testimonialCarousel')
+    var carousel = new bootstrap.Carousel(myCarousel, {
+      interval: 5000,
+      ride: 'carousel',
+      pause: false // keeps it sliding even if the mouse is hovering
+    })
+</script>
+
+
+
+
+<section class="py-5">
+    <div class="container py-5">
+        <div class="row">
+            <div class="col-lg-4">
+                <h2 class="playfair display-5 mb-4">Your Questions,<br><span class="text-muted fst-italic">Answered.</span></h2>
+                <p class="text-muted">Need bespoke assistance? Contact our concierge team via WhatsApp.</p>
+            </div>
+            <div class="col-lg-7 offset-lg-1">
+                <div class="accordion accordion-flush" id="faqAccordion">
+                    <div class="accordion-item bg-transparent">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed fw-bold text-uppercase py-4" type="button" data-bs-toggle="collapse" data-bs-target="#f1" style="font-size: 11px; letter-spacing: 0.1em;">
+                                Do you offer same-day delivery?
+                            </button>
+                        </h2>
+                        <div id="f1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body text-muted small">
+                                Yes, for orders placed before 11:00 AM within Nairobi and the surrounding areas. International shipments require 48-hour notice.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item bg-transparent">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed fw-bold text-uppercase py-4" type="button" data-bs-toggle="collapse" data-bs-target="#f2" style="font-size: 11px; letter-spacing: 0.1em;">
+                                How are the flowers sourced?
+                            </button>
+                        </h2>
+                        <div id="f2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body text-muted small">
+                                We partner exclusively with fair-trade farms in the Kenyan Highlands, ensuring every bloom is ethically grown and hand-picked.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item bg-transparent">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed fw-bold text-uppercase py-4" type="button" data-bs-toggle="collapse" data-bs-target="#f3" style="font-size: 11px; letter-spacing: 0.1em;">
+                                Can I customize my bouquet?
+                            </button>
+                        </h2>
+                        <div id="f3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body text-muted small">
+                                Absolutely. Select the 'Bespoke Artistry' service to work directly with one of our master florists.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<footer style="background-color: var(--brand-dark); color: #fff; padding-top: 100px; border-top: 1px solid rgba(255,255,255,0.05);">
+    <div class="container">
+        <div class="row pb-5 mb-5" style="border-bottom: 1px solid rgba(255,255,255,0.1);">
+            <div class="col-lg-5 mb-5 mb-lg-0">
+                <h2 class="playfair display-6 mb-4" style="color: var(--footer-heading);">Join the Inner Circle</h2>
+                <p class="newsletter-description mb-4" style="max-width: 420px;">
+                    Subscribers receive early access to seasonal edits, invitations to private floral workshops, and the artistry behind our latest Kenyan highland blooms.
+                </p>
+                <form class="d-flex" style="max-width: 450px; border-bottom: 1px solid rgba(255,255,255,0.2); padding-bottom: 8px;">
+                    <input type="email" class="bg-transparent border-0 text-white w-100 py-2" placeholder="Email Address" style="outline: none; font-size: 14px; font-weight: 300;">
+                    <button type="submit" class="bg-transparent border-0 text-white text-uppercase small fw-bold tracking-widest" style="font-size: 10px;">Subscribe</button>
+                </form>
+            </div>
+            
+            <div class="col-lg-6 offset-lg-1">
+                <div class="row">
+                    <div class="col-6 col-md-4 mb-4">
+                        <h6 class="footer-section-title">Collections</h6>
+                        <ul class="list-unstyled lh-lg">
+                            <li><a href="#" class="footer-nav-link">Signature Roses</a></li>
+                            <li><a href="#" class="footer-nav-link">Highland Orchids</a></li>
+                            <li><a href="#" class="footer-nav-link">The Edits</a></li>
+                            <li><a href="#" class="footer-nav-link">Wholesale</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-6 col-md-4 mb-4">
+                        <h6 class="footer-section-title">The House</h6>
+                        <ul class="list-unstyled lh-lg">
+                            <li><a href="#" class="footer-nav-link">Our Story</a></li>
+                            <li><a href="#" class="footer-nav-link">Sustainability</a></li>
+                            <li><a href="#" class="footer-nav-link">Journal</a></li>
+                            <li><a href="#" class="footer-nav-link">Careers</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <h6 class="footer-section-title">Client Care</h6>
+                        <ul class="list-unstyled lh-lg">
+                            <li><a href="#" class="footer-nav-link">Shipping & Returns</a></li>
+                            <li><a href="#" class="footer-nav-link">Care Guide</a></li>
+                            <li><a href="#" class="footer-nav-link">FAQ</a></li>
+                            <li><a href="#" class="footer-nav-link">Contact Concierge</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row align-items-center py-4">
+            <div class="col-md-4 text-center text-md-start mb-4 mb-md-0">
+                <a href="#" class="logo text-white" style="letter-spacing: 0.5em; font-size: 24px;">ASTRA</a>
+                <p style="color: rgba(255,255,255,0.4); font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; margin-top: 10px;">
+                    Bespoke Floral Artistry • Nairobi, Kenya
+                </p>
+            </div>
+            <div class="col-md-4 text-center mb-4 mb-md-0">
+                <div class="d-flex justify-content-center gap-4">
+                    <a href="#" class="text-white opacity-50 hover-opacity-100 transition-all"><i class="bi bi-instagram fs-5"></i></a>
+                    <a href="#" class="text-white opacity-50 hover-opacity-100 transition-all"><i class="bi bi-facebook fs-5"></i></a>
+                    <a href="#" class="text-white opacity-50 hover-opacity-100 transition-all"><i class="bi bi-pinterest fs-5"></i></a>
+                    <a href="#" class="text-white opacity-50 hover-opacity-100 transition-all"><i class="bi bi-tiktok fs-5"></i></a>
+                </div>
+            </div>
+            <div class="col-md-4 text-center text-md-end">
+                <p style="color: rgba(255,255,255,0.4); font-size: 10px; line-height: 2; text-transform: uppercase; letter-spacing: 0.1em;">
+                    Experience Center: Karen, Nairobi<br>
+                    Global Inquiries: +254 700 000 000
+                </p>
+            </div>
+        </div>
+
+        <div class="row pt-5 pb-4">
+            <div class="col-12 d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+                <p style="color: rgba(255,255,255,0.3); font-size: 9px; letter-spacing: 0.05em;">&copy; 2026 ASTRA FLORAL ARTISTRY. ALL RIGHTS RESERVED.</p>
+                <div class="d-flex gap-4">
+                    <a href="#" style="color: rgba(255,255,255,0.3); text-decoration: none; font-size: 9px;">PRIVACY POLICY</a>
+                    <a href="#" style="color: rgba(255,255,255,0.3); text-decoration: none; font-size: 9px;">TERMS OF SERVICE</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<style>
+    /* --- FOOTER VISIBILITY FIXES --- */
+:root {
+    --footer-text: rgba(255, 255, 255, 0.6); /* High legibility grey-white */
+    --footer-heading: rgba(255, 255, 255, 0.95);
+}
+
+.footer-nav-link {
+    color: var(--footer-text) !important;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    font-size: 12px;
+}
+
+.footer-nav-link:hover {
+    color: var(--brand-gold) !important;
+    padding-left: 5px;
+}
+
+.newsletter-description {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.footer-section-title {
+    color: var(--brand-gold);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+}
+
+/* Luxury WhatsApp Button Adjustment */
+.wa-concierge {
+    background: #25D366; /* Keeps familiar color for trust */
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    transition: transform 0.3s ease;
+}
+
+.wa-concierge:hover {
+    transform: translateY(-5px);
+    color: #fff;
+}
+</style>
+
+
+    <a href="#" class="wa-concierge"><i class="bi bi-whatsapp"></i> Concierge Support</a>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function toggleSearch() {
+            const overlay = document.getElementById('searchOverlay');
+            overlay.classList.toggle('active');
+            if(overlay.classList.contains('active')) {
+                setTimeout(() => {
+                    document.querySelector('.search-input').focus();
+                }, 400);
+            }
+        }
+    </script>
+</body>
+</html>
